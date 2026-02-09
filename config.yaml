@@ -1,0 +1,63 @@
+db:
+  uri: "mongodb://localhost:27018"
+  name: "IR"
+  docs_collection: "labs_doc"
+  queue_collection: "labs_queue"
+
+logic:
+  user_agent: "Alexey Filatov"
+  delay_seconds: 0.3
+  timeout_seconds: 20
+  max_retries: 3
+  threads: 7
+  lease_seconds: 120
+
+  wikipedia_ru_technology_target: 20000
+  wikibooks_ru_technology_target: 11000
+
+sources:
+
+  - name: "wikipedia_ru_technology"
+    priority: 1
+    seed:
+      type: "mediawiki_api_category"
+      api_url: "https://ru.wikipedia.org/w/api.php"
+
+      categories:
+        - "Категория:Технология"
+        - "Категория:Электроника"
+        - "Категория:Механизмы"
+        - "Категория:Инженерия"
+        - "Категория:Компьютерное оборудование"
+        - "Категория:Телекоммуникации"
+        - "Категория:Радиотехника"
+        - "Категория:Робототехника"
+
+      params:
+        cmnamespace: 0
+        cmlimit: 200
+
+    url_builder:
+      base: "https://ru.wikipedia.org/wiki/"
+
+
+  - name: "wikibooks_ru_technology"
+    priority: 2
+    seed:
+      type: "mediawiki_api_category"
+      api_url: "https://ru.wikibooks.org/w/api.php"
+
+      categories:
+        - "Категория:Технология"
+        - "Категория:Инженерия"
+        - "Категория:Электричество"
+        - "Категория:Электроника"
+        - "Категория:Компьютеры"
+        - "Категория:Системное администрирование"
+
+      params:
+        cmnamespace: 0
+        cmlimit: 200
+
+    url_builder:
+      base: "https://ru.wikibooks.org/wiki/"

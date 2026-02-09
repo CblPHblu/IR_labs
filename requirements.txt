@@ -1,0 +1,6 @@
+pyyaml==6.0.1
+pymongo==4.6.1
+requests==2.31.0
+beautifulsoup4==4.12.2
+matplotlib>=3.5.0
+numpy>=1.21.0
